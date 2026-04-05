@@ -1,0 +1,83 @@
+﻿[
+  {
+    "id": 1,
+    "studio": "Globo SP",
+    "camera": "Globo SP",
+    "streamUrl": "https://www4.embedtv.best/globosp",
+    "streamType": "iframe",
+    "image": "",
+    "highlight": false
+  },
+  {
+    "id": 2,
+    "studio": "Band",
+    "camera": "Band",
+    "streamUrl": "https://www4.embedtv.best/bandsp",
+    "streamType": "iframe",
+    "image": "",
+    "highlight": true
+  },
+  {
+    "id": 3,
+    "studio": "SBT",
+    "camera": "SBT",
+    "streamUrl": "https://www4.embedtv.best/sbtsp",
+    "streamType": "iframe",
+    "image": "",
+    "highlight": false
+  },
+  {
+    "id": 4,
+    "studio": "Record SP",
+    "camera": "Record SP",
+    "streamUrl": "https://www4.embedtv.best/recordsp",
+    "streamType": "iframe",
+    "image": "",
+    "highlight": true
+  },
+  {
+    "id": 5,
+    "studio": "ESPN",
+    "camera": "ESPN",
+    "streamUrl": "https://www4.embedtv.best/espn",
+    "streamType": "iframe",
+    "image": "",
+    "highlight": true
+  },
+  {
+    "id": 6,
+    "studio": "ESPN 4",
+    "camera": "ESPN 4",
+    "streamUrl": "https://www4.embedtv.best/espn4",
+    "streamType": "iframe",
+    "image": "",
+    "highlight": false
+  },
+  {
+    "id": 7,
+    "studio": "Premiere",
+    "camera": "Premiere",
+    "streamUrl": "https://www4.embedtv.best/premiere",
+    "streamType": "iframe",
+    "image": "",
+    "highlight": true
+  },
+  {
+    "id": 8,
+    "studio": "Sportv",
+    "camera": "Sportv",
+    "streamUrl": "https://www4.embedtv.best/sportv",
+    "streamType": "iframe",
+    "image": "",
+    "highlight": false
+  },
+  {
+    "id": 9,
+    "studio": "Xsports",
+    "camera": "Xsports",
+    "streamUrl": "https://www4.embedtv.best/xsports",
+    "streamType": "iframe",
+    "image": "",
+    "highlight": false
+  }
+]

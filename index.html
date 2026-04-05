@@ -1,0 +1,46 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PPV Multiview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main id="multiviewGrid" class="multiview-grid" aria-live="polite"></main>
+
+  <section class="control-bar" aria-label="Controles">
+    <button id="toggleAdminBtn" type="button">Editar Canais</button>
+    <button id="fullscreenBtn" type="button">Tela Cheia</button>
+    <button id="reloadJsonBtn" type="button">Recarregar JSON</button>
+    <button id="resetBtn" type="button">Resetar Alteracoes</button>
+    <span id="statusText" class="status-text" role="status" aria-live="polite"></span>
+  </section>
+
+  <aside id="adminPanel" class="admin-panel" aria-hidden="true">
+    <header class="admin-header">
+      <h2>Editar Canais</h2>
+      <div class="admin-actions">
+        <button id="panelReloadBtn" type="button">Recarregar JSON</button>
+        <button id="panelResetBtn" type="button">Resetar</button>
+        <button id="closeAdminBtn" type="button">Fechar</button>
+      </div>
+    </header>
+
+    <p class="admin-note">
+      Se o navegador bloquear o fetch do <code>channels.json</code> abrindo este HTML direto,
+      rode em servidor local simples.
+    </p>
+
+    <div id="adminList" class="admin-list"></div>
+  </aside>
+</body>
+</html>

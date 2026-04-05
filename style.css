@@ -1,0 +1,358 @@
+﻿:root {
+  --tile-gray: #8f8f92;
+  --tile-green: #06c96f;
+  --text-main: #000000;
+  --control-bg: rgba(0, 0, 0, 0.78);
+  --control-border: rgba(255, 255, 255, 0.25);
+  --panel-bg: rgba(16, 16, 16, 0.97);
+  --panel-border: rgba(255, 255, 255, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #000;
+  font-family: "Montserrat", Arial, Helvetica, sans-serif;
+}
+
+.multiview-grid {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 0;
+}
+
+.channel-tile {
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background: var(--tile-gray);
+  isolation: isolate;
+}
+
+.channel-tile.is-highlight {
+  background: var(--tile-green);
+}
+
+.media-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.media-layer iframe,
+.media-layer video,
+.media-layer img {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  object-fit: cover;
+}
+
+.media-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  background: rgba(186, 186, 186, 0.19);
+}
+
+.channel-tile.has-media .media-dim {
+  opacity: 1;
+}
+
+.main-label {
+  position: absolute;
+  left: 8px;
+  bottom: 22px;
+  z-index: 4;
+  width: auto;
+  max-width: 92%;
+  margin: 0;
+  padding: 0;
+  color: var(--text-main);
+  font-family: "Montserrat", Arial, Helvetica, sans-serif;
+  font-size: clamp(12px, 1vw, 18px);
+  font-weight: 800;
+  line-height: 1;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sub-label {
+  position: absolute;
+  left: 8px;
+  bottom: 6px;
+  z-index: 4;
+  max-width: 92%;
+  margin: 0;
+  padding: 0;
+  color: var(--text-main);
+  font-family: "Montserrat", Arial, Helvetica, sans-serif;
+  font-size: clamp(10px, 0.85vw, 14px);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.signal-status {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  z-index: 6;
+  display: none;
+  padding: 4px 7px;
+  background: rgba(0, 0, 0, 0.58);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.signal-status.visible {
+  display: inline-flex;
+  align-items: center;
+}
+
+.zoom-hitbox {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.channel-tile.is-zoomed {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 70;
+}
+
+.channel-tile.is-zoomed .zoom-hitbox {
+  cursor: zoom-out;
+}
+
+body.zoom-active .control-bar {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.control-bar {
+  position: fixed;
+  left: 8px;
+  top: 8px;
+  z-index: 80;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100vw - 16px);
+}
+
+.control-bar button {
+  border: 1px solid var(--control-border);
+  border-radius: 0;
+  background: var(--control-bg);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+.control-bar button:hover {
+  background: rgba(0, 0, 0, 0.9);
+}
+
+.status-text {
+  min-height: 1em;
+  padding: 0 4px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  text-shadow: 0 0 2px rgba(0, 0, 0, 0.9);
+}
+
+.admin-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(430px, 96vw);
+  height: 100vh;
+  z-index: 90;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px;
+  transform: translateX(100%);
+  transition: transform 0.18s linear;
+  background: var(--panel-bg);
+  border-left: 1px solid var(--panel-border);
+  color: #f0f0f0;
+}
+
+.admin-panel.is-open {
+  transform: translateX(0);
+}
+
+.admin-header {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.admin-header h2 {
+  margin: 2px 0 8px;
+  font-size: 22px;
+  line-height: 1.1;
+  font-weight: 900;
+}
+
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.admin-actions button {
+  border: 1px solid var(--panel-border);
+  border-radius: 0;
+  background: #222;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 7px 9px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.admin-note {
+  margin: 0 0 10px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: #c9c9c9;
+}
+
+.admin-note code {
+  color: #fff;
+}
+
+.admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 40px;
+}
+
+.admin-item {
+  border: 1px solid var(--panel-border);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 9px;
+}
+
+.admin-item h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.admin-field.admin-field-full {
+  grid-column: 1 / -1;
+}
+
+.admin-field label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #dcdcdc;
+}
+
+.admin-field input,
+.admin-field select {
+  width: 100%;
+  border: 1px solid var(--panel-border);
+  border-radius: 0;
+  background: #111;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 8px;
+  outline: none;
+}
+
+.admin-field input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 4px 0 0;
+  padding: 0;
+  accent-color: #17c76f;
+}
+
+@media (max-width: 1000px) {
+  .main-label {
+    left: 6px;
+    bottom: 18px;
+    font-size: clamp(10px, 1.2vw, 14px);
+  }
+
+  .sub-label {
+    left: 6px;
+    bottom: 2px;
+    font-size: clamp(9px, 1vw, 12px);
+  }
+
+  .control-bar {
+    left: 4px;
+    top: 4px;
+    gap: 4px;
+  }
+
+  .control-bar button {
+    padding: 6px 7px;
+    font-size: 10px;
+  }
+}
